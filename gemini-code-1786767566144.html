@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMDS Kerala Lottery Portal - Payment Verification</title>
+    <style>
+        :root {
+            --bg-color: #0b132b;
+            --card-bg: #1c2541;
+            --primary: #e0a96d;
+            --primary-hover: #c68b59;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #4ade80;
+            --danger: #f87171;
+            --kerala-gold: #ffb703;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            border: 2px solid var(--primary);
+        }
+
+        .screen {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .kerala-logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .emblem-badge {
+            width: 105px;
+            height: 105px;
+            background: radial-gradient(circle, #2a9d8f 0%, #264653 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(42, 157, 143, 0.6);
+            border: 3px solid #fff;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coconut-crash-art {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .crashing-tree-left {
+            position: absolute;
+            font-size: 2.2rem;
+            animation: crashLeft 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 4px rgba(255,183,3,0.8));
+        }
+
+        .crashing-tree-right {
+            position: absolute;
+            font-size: 2.2rem;
+            animation: crashRight 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 4px rgba(255,183,3,0.8));
+        }
+
+        .vmds-formed-text {
+            position: absolute;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--kerala-gold);
+            background: rgba(11, 19, 43, 0.95);
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 2px solid var(--primary);
+            z-index: 10;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px #000;
+            opacity: 0;
+            animation: revealVMDS 3s infinite ease-in-out;
+        }
+
+        @keyframes crashLeft {
+            0% { transform: translateX(-40px) rotate(-35deg); opacity: 0; }
+            35% { transform: translateX(-6px) rotate(-10deg); opacity: 1; }
+            50% { transform: translateX(0px) rotate(0deg); opacity: 1; }
+            70% { transform: translateX(-4px) rotate(-5deg); opacity: 1; }
+            90% { transform: translateX(-40px) rotate(-35deg); opacity: 0; }
+            100% { transform: translateX(-40px) rotate(-35deg); opacity: 0; }
+        }
+
+        @keyframes crashRight {
+            0% { transform: translateX(40px) rotate(35deg); opacity: 0; }
+            35% { transform: translateX(6px) rotate(10deg); opacity: 1; }
+            50% { transform: translateX(0px) rotate(0deg); opacity: 1; }
+            70% { transform: translateX(4px) rotate(5deg); opacity: 1; }
+            90% { transform: translateX(40px) rotate(35deg); opacity: 0; }
+            100% { transform: translateX(40px) rotate(35deg); opacity: 0; }
+        }
+
+        @keyframes revealVMDS {
+            0% { transform: scale(0.2); opacity: 0; }
+            45% { transform: scale(0.5); opacity: 0; }
+            52% { transform: scale(1.15); opacity: 1; text-shadow: 0 0 12px var(--kerala-gold); }
+            65% { transform: scale(1); opacity: 1; }
+            85% { transform: scale(1); opacity: 1; }
+            95% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(0.2); opacity: 0; }
+        }
+
+        .logo-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--kerala-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .logo-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-google {
+            background: #ffffff;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-google:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-primary {
+            background: var(--kerala-gold);
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #ffa200;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--kerala-gold);
+            color: var(--kerala-gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--kerala-gold);
+            color: #000;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background: #ef4444;
+        }
+
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 220px;
+        }
+
+        .loading-text-malayalam {
+            font-size: 0.9rem;
+            color: var(--kerala-gold);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .network-error-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .network-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .price-list {
+            background: #0b132b;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: left;
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid #334155;
+        }
+
+        .price-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #334155;
+            font-size: 0.85rem;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0b132b;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .search-box button {
+            padding: 10px 15px;
+            border: none;
+            background: var(--kerala-gold);
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .alert-box {
+            background: rgba(74, 222, 128, 0.15);
+            border: 1px solid var(--accent);
+            padding: 12px;
+            border-radius: 6px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .sorry-box {
+            background: rgba(248, 113, 113, 0.15);
+            border: 1px solid var(--danger);
+            padding: 12px;
+            border-radius: 6px;
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            margin: 15px 0;
+            padding: 5px;
+            background: #0b132b;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .number-chip {
+            background: #27374d;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .card-plan {
+            background: #0b132b;
+            border: 1px solid #334155;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            color: var(--text-color);
+        }
+
+        .status-badge {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .status-badge-pending {
+            background: rgba(255, 183, 3, 0.2);
+            color: var(--kerala-gold);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid var(--kerala-gold);
+        }
+
+        #admin-panel {
+            display: none;
+            background: #0b132b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px dashed var(--kerala-gold);
+        }
+
+        .expiry-info {
+            background: rgba(224, 169, 109, 0.1);
+            border: 1px solid var(--primary);
+            padding: 10px;
+            border-radius: 6px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .time-badge {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--kerala-gold);
+            letter-spacing: 2px;
+            margin: 15px 0;
+            padding: 10px;
+            background: #0b132b;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- SCREEN 1: LOGIN -->
+        <div id="screen-login" class="screen active">
+            <div class="kerala-logo-container">
+                <div class="emblem-badge">
+                    <div class="coconut-crash-art">
+                        <span class="crashing-tree-left">🌴</span>
+                        <span class="crashing-tree-right">🌴</span>
+                        <div class="vmds-formed-text">VMDS</div>
+                    </div>
+                </div>
+                <div class="logo-title">VMDS Kerala</div>
+                <div class="logo-subtitle">Official State Lottery Portal</div>
+            </div>
+            <div class="subtitle">Sign In Required to Access Results</div>
+            <button class="btn btn-google" onclick="loadWithNetworkCheck(() => showScreen('screen-home'))">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.19v3.15C3.17 21.36 7.23 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.49-.38-2.25s.13-1.53.38-2.25V6.6H1.19C.43 8.13 0 9.87 0 12s.43 3.87 1.19 5.4l4.09-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.23 0 3.17 2.64 1.19 6.6l4.09 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>
+                Sign in with Google (Compulsory)
+            </button>
+            <button class="btn btn-outline" onclick="loadWithNetworkCheck(() => showScreen('screen-home'))">See as Guest Mode</button>
+        </div>
+
+        <!-- SCREEN 2: HOME -->
+        <div id="screen-home" class="screen">
+            <div class="kerala-logo-container">
+                <div class="emblem-badge">
+                    <div class="coconut-crash-art">
+                        <span class="crashing-tree-left">🌴</span>
+                        <span class="crashing-tree-right">🌴</span>
+                        <div class="vmds-formed-text">VMDS</div>
+                    </div>
+                </div>
+                <div class="logo-title">VMDS Kerala</div>
+                <div class="logo-subtitle">God's Own Lottery Portal</div>
+            </div>
+            <div class="subtitle">Welcome to Official VMDS Portal</div>
+            <button class="btn btn-primary" onclick="loadWithNetworkCheck(() => showScreen('screen-menu'))">START</button>
+        </div>
+
+        <!-- SCREEN 3: MENU -->
+        <div id="screen-menu" class="screen">
+            <div class="kerala-logo-container" style="margin-bottom: 10px;">
+                <div class="logo-title" style="font-size: 1.5rem;">VMDS Menu</div>
+            </div>
+            <div class="subtitle">Select an option below</div>
+            <button class="btn btn-primary" onclick="loadWithNetworkCheck(() => showScreen('screen-daily-date'))">DAILY RESULT</button>
+            <button class="btn btn-primary" onclick="loadWithNetworkCheck(() => showScreen('screen-lucky-numbers'))">LUCKY NUMBERS</button>
+            <button class="btn btn-primary" onclick="loadWithNetworkCheck(handlePremiumAccess)">PREMIUM NUMBERS</button>
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-home'))">&larr; Back to Home</a>
+        </div>
+
+        <!-- SCREEN 4: DAILY RESULT - DATE SELECT (TWO OPTIONS) -->
+        <div id="screen-daily-date" class="screen">
+            <div class="kerala-logo-container" style="margin-bottom: 10px;">
+                <div class="logo-title" style="font-size: 1.5rem;">Daily Results</div>
+            </div>
+            <div class="subtitle">Select Date to View Results</div>
+            
+            <button class="btn btn-outline" onclick="loadWithNetworkCheck(() => showScreen('screen-daily-results'))">
+                📅 14/08/2026 (Yesterday Results & Search)
+            </button>
+            
+            <button class="btn btn-primary" onclick="loadWithNetworkCheck(() => showScreen('screen-result-pending'))">
+                📅 15/08/2026 (Today - Live Status)
+            </button>
+
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-menu'))">&larr; Back to Menu</a>
+        </div>
+
+        <!-- SCREEN 4.5: 15th AUGUST PENDING RESULT SCREEN -->
+        <div id="screen-result-pending" class="screen">
+            <div class="kerala-logo-container" style="margin-bottom: 10px;">
+                <div class="logo-title" style="font-size: 1.4rem;">Today's Results Status</div>
+            </div>
+            
+            <div class="status-badge-pending">⏳ Live Draw Scheduled</div>
+            
+            <div class="time-badge">4:00 PM</div>
+
+            <div class="alert-box" style="margin-bottom: 15px; font-size: 0.95rem;">
+                📢 Results for <strong>15/08/2026</strong> will be published today by <strong>4:00 PM</strong>.
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                The official Kerala Lottery draw for 15/08/2026 is currently in progress. Please check back after 4:00 PM to view the full winning ticket numbers list.
+            </p>
+
+            <div class="loading-text-malayalam" style="margin-top: 15px; font-size: 0.95rem;">
+                ഇന്നത്തെ ഫലം ഉച്ചയ്ക്ക് 4:00 മണിക്ക് പ്രസിദ്ധീകരിക്കും
+            </div>
+
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-daily-date'))">&larr; Back to Date Selection</a>
+        </div>
+
+        <!-- SCREEN 5: LOADING -->
+        <div id="screen-loading" class="screen">
+            <div class="loader-container">
+                <div class="coconut-crash-art" style="margin-bottom: 15px; width: 80px; height: 80px;">
+                    <span class="crashing-tree-left" style="font-size: 2.8rem;">🌴</span>
+                    <span class="crashing-tree-right" style="font-size: 2.8rem;">🌴</span>
+                    <div class="vmds-formed-text" style="font-size: 1rem;">VMDS</div>
+                </div>
+                <div class="logo-title" style="font-size: 1.3rem;">VMDS KERALA</div>
+                <div class="subtitle" style="margin-bottom:0;" id="loading-text">Fetching server data...</div>
+                <div class="loading-text-malayalam">ഭാഗ്യം നിങ്ങളുടെ കൂടെയുണ്ട്... (Fortune favors you)</div>
+            </div>
+        </div>
+
+        <!-- SCREEN 5.5: NO NETWORK ERROR SCREEN -->
+        <div id="screen-network-error" class="screen">
+            <div class="network-error-card">
+                <div class="network-icon">📶❌</div>
+                <div class="logo-title" style="font-size: 1.4rem; color: var(--danger);">No Network</div>
+                <div class="subtitle" style="margin-bottom: 20px;">No network detected in your phone. Please check if your mobile data or Wi-Fi is turned on!</div>
+                <button class="btn btn-primary" onclick="retryLastAction()">Retry Connection</button>
+                <a href="#" class="back-link" onclick="showScreen('screen-menu')">&larr; Back to Menu</a>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: DAILY RESULT VALUES & SEARCH (14/08/2026) -->
+        <div id="screen-daily-results" class="screen">
+            <div class="kerala-logo-container" style="margin-bottom: 10px;">
+                <div class="logo-title" style="font-size: 1.3rem;">14/08/2026 Results</div>
+            </div>
+            <div class="subtitle">Official VMDS Draw Results (14/08/2026)</div>
+            
+            <div class="price-list">
+                <div class="price-item"><strong>1st Prize (Rs 1,00,00,000/-):</strong><br>1) RB 264587 (MOOVATTUPUZHA)</div>
+                <div class="price-item"><strong>Consolation Prize (Rs 5,000/-):</strong><br>RA, RC, RD, RE, RF, RG, RH, RJ, RK, RL, RM 264587</div>
+                <div class="price-item"><strong>2nd Prize (Rs 30,00,000/-):</strong><br>1) RH 288708 (IRINJALAKUDA)</div>
+                <div class="price-item"><strong>3rd Prize (Rs 5,00,000/-):</strong><br>1) RJ 177089 (KOTTAYAM)</div>
+                <div class="price-item"><strong>4th Prize (Rs 5,000/-):</strong><br>0848, 1155, 1350, 1998, 2029, 2239, 2937, 3010, 3017, 3175, 3360, 3853, 5245, 5342, 6293, 8175, 8201, 8351, 8719</div>
+                <div class="price-item"><strong>5th Prize (Rs 2,000/-):</strong><br>0500, 2877, 3103, 3489, 6538, 7869</div>
+                <div class="price-item"><strong>6th Prize (Rs 1,000/-):</strong><br>0336, 0789, 1299, 1790, 2415, 3159, 3399, 3509, 4328, 4550, 4683, 5279, 5327, 6508, 6687, 6755, 6899, 7228, 7641, 8027, 8608, 8767, 8785, 9013, 9823</div>
+                <div class="price-item"><strong>7th Prize (Rs 500/-):</strong><br>0124, 0455, 0689, 0710, 0935, 1051, 1148, 1214, 1343, 1494, 1578, 1778, 2144, 2297, 2718, 2820, 2827, 2856, 2869, 2933, 3096, 3434, 3566, 3676, 3840, 3842, 3855, 4046, 4132, 4142, 4188, 4331, 4365, 4578, 4597, 4638, 4640, 5197, 5249, 5366, 5425, 5748, 5932, 6015, 6051, 6053, 6233, 6322, 6376, 6449, 6558, 6575, 6640, 6731, 6750, 6818, 6968, 7051, 7749, 7773, 7887, 8011, 8212, 8263, 8350, 8483, 8523, 8626, 8656, 8841, 9062, 9210, 9266, 9450, 9869, 9941</div>
+                <div class="price-item"><strong>8th Prize (Rs 200/-):</strong><br>0099, 0153, 0448, 0458, 1090, 1108, 1293, 1467, 1529, 1549, 1621, 1658, 1686, 1810, 2069, 2164, 2480, 2614, 2779, 2785, 2795, 2824, 2947, 2965, 3028, 3291, 3298, 3333, 3356, 3420, 3576, 3592, 3681, 3713, 3814, 3938, 3941, 3952, 3989, 4116, 4138, 4399, 4411, 4617, 4728, 4776, 4963, 5084, 5136, 5218, 5304, 5355, 5376, 5803, 6179, 6197, 6263, 6369, 6548, 6637, 6886, 6978, 7067, 7086, 7227, 7341, 7358, 7543, 7602, 7657, 7696, 7842, 7851, 7882, 7891, 7896, 8176, 8373, 8393, 8714, 8748, 8901, 8965, 9134, 9171, 9218, 9222, 9314, 9328, 9644, 9678, 9959</div>
+                <div class="price-item"><strong>9th Prize (Rs 100/-):</strong><br>0002, 0011, 0166, 0334, 0362, 0407, 0444, 0456, 0641, 0648, 0650, 0692, 0707, 0720, 0739, 0759, 0859, 0945, 1110, 1415, 1445, 1649, 1779, 1873, 1917, 1937, 1975, 2127, 2161, 2184, 2191, 2206, 2321, 2333, 2423, 2491, 2525, 2617, 2674, 2816, 2826, 2857, 2873, 3081, 3369, 3422, 3442, 3446, 3617, 3626, 3707, 3971, 3999, 4079, 4095, 4135, 4174, 4180, 4195, 4216, 4233, 4310, 4397, 4456, 4826, 4887, 4908, 5001, 5009, 5042, 5069, 5169, 5373, 5472, 5500, 5504, 5527, 5639, 5678, 5707, 5749, 5885, 5922, 5952, 6062, 6097, 6207, 6219, 6290, 6311, 6404, 6537, 6549, 6563, 6683, 6710, 6821, 6846, 6891, 6922, 6981, 7027, 7063, 7095, 7108, 7164, 7189, 7299, 7372, 7382, 7468, 7583, 7593, 7700, 7708, 7724, 7856, 7972, 7989, 8031, 8222, 8227, 8326, 8433, 8543, 8602, 8759, 8839, 8860, 9032, 9109, 9215, 9302, 9390, 9417, 9558, 9584, 9718, 9719, 9720, 9747, 9781, 9856, 9938</div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search ticket number (e.g., RB 264587)">
+                <button onclick="loadWithNetworkCheck(searchNumber)">Search</button>
+            </div>
+            <div id="search-result-msg"></div>
+
+            <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 15px;">
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Pay via GPay to Phone Number: <strong>8921899949</strong></p>
+                <div class="card-plan"><span>Weekly (₹9)</span> <button class="btn btn-primary" style="width:auto; padding:6px 12px; margin:0;" onclick="loadWithNetworkCheck(() => triggerPayment(9, 7))">Pay ₹9</button></div>
+                <div class="card-plan"><span>Monthly (₹100)</span> <button class="btn btn-primary" style="width:auto; padding:6px 12px; margin:0;" onclick="loadWithNetworkCheck(() => triggerPayment(100, 30))">Pay ₹100</button></div>
+                <div class="card-plan"><span>Yearly (₹1399)</span> <button class="btn btn-primary" style="width:auto; padding:6px 12px; margin:0;" onclick="loadWithNetworkCheck(() => triggerPayment(1399, 365))">Pay ₹1399</button></div>
+            </div>
+
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-daily-date'))">&larr; Back to Date Selection</a>
+        </div>
+
+        <!-- SCREEN 7: LUCKY NUMBERS -->
+        <div id="screen-lucky-numbers" class="screen">
+            <div class="kerala-logo-container" style="margin-bottom: 10px;">
+                <div class="logo-title" style="font-size: 1.3rem;">Lucky Numbers</div>
+            </div>
+            <div class="subtitle">50 Exclusive 6-Digit Numbers (Updates weekly)</div>
+            
+            <div class="numbers-grid" id="lucky-numbers-grid"></div>
+
+            <div class="alert-box">
+                Note: Weekly subscriptions expire after 7 days. Subscribe Monthly or Yearly to view extended updates without interruptions! Pay via GPay to <strong>8921899949</strong>.
+            </div>
+
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-menu'))">&larr; Back to Menu</a>
+        </div>
+
+        <!-- SCREEN 8: PREMIUM NUMBERS (PAYWALL) -->
+        <div id="screen-premium-numbers" class="screen">
+            <div class="kerala-logo-container" style="margin-bottom: 10px;">
+                <div class="logo-title" style="font-size: 1.3rem;">Premium Numbers</div>
+            </div>
+            <div class="subtitle">Select Plan & Pay to <strong>8921899949</strong></div>
+            
+            <div class="card-plan">
+                <div><strong>Weekly Plan</strong><br><small style="color:var(--text-muted)">₹49 / 7 days</small></div>
+                <button class="btn btn-primary" style="width:auto; padding:8px 14px; margin:0;" onclick="loadWithNetworkCheck(() => triggerPayment(49, 7))">Pay ₹49</button>
+            </div>
+            <div class="card-plan">
+                <div><strong>Monthly Plan</strong><br><small style="color:var(--text-muted)">₹399 / 30 days</small></div>
+                <button class="btn btn-primary" style="width:auto; padding:8px 14px; margin:0;" onclick="loadWithNetworkCheck(() => triggerPayment(399, 30))">Pay ₹399</button>
+            </div>
+            <div class="card-plan">
+                <div><strong>Yearly Plan</strong><br><small style="color:var(--text-muted)">₹1999 / 365 days</small></div>
+                <button class="btn btn-primary" style="width:auto; padding:8px 14px; margin:0;" onclick="loadWithNetworkCheck(() => triggerPayment(1999, 365))">Pay ₹1999</button>
+            </div>
+
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-menu'))">&larr; Back to Menu</a>
+        </div>
+
+        <!-- SCREEN 9: APPROVAL WAITING SIMULATOR -->
+        <div id="screen-approval-wait" class="screen">
+            <div class="loader-container" style="height: 180px;">
+                <div class="coconut-crash-art" style="margin-bottom: 5px; width: 60px; height: 60px;">
+                    <span class="crashing-tree-left" style="font-size: 2rem;">🌴</span>
+                    <span class="crashing-tree-right" style="font-size: 2rem;">🌴</span>
+                    <div class="vmds-formed-text" style="font-size: 0.75rem;">VMDS</div>
+                </div>
+                <div class="logo-title" style="font-size: 1.1rem; margin-top: 5px;">Waiting for Approval</div>
+                <div class="subtitle" style="margin-bottom:0; font-size:0.85rem; cursor:pointer;" onclick="revealAdminPanel()" title="Tap 3 times">Sending payment request to phone: <strong>8921899949</strong>...</div>
+            </div>
+            
+            <div id="admin-panel">
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">🔒 Admin Panel (Choose Response):</p>
+                <button class="btn btn-primary" style="margin-bottom: 10px; padding: 10px;" onclick="loadWithNetworkCheck(adminApprove)">Approve Payment</button>
+                <button class="btn btn-danger" style="margin: 0; padding: 10px;" onclick="loadWithNetworkCheck(adminDeclare)">Declare: Payment Not Successfully, Check Correct Mobile No</button>
+            </div>
+
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-menu'))">Cancel &larr; Back to Menu</a>
+        </div>
+
+        <!-- SCREEN 9.5: PAYMENT FAILED / DECLARE ERROR BOX -->
+        <div id="screen-payment-failed" class="screen">
+            <div class="network-error-card">
+                <div class="network-icon">⚠️</div>
+                <div class="logo-title" style="font-size: 1.3rem; color: var(--danger);">Payment Not Successfully</div>
+                <div class="sorry-box" style="margin: 15px 0; width: 100%;">
+                    Payment not successfully, check correct mobile no: <strong>8921899949</strong>
+                </div>
+                <div class="subtitle" style="margin-bottom: 20px; font-size: 0.85rem;">The transaction could not be verified. Please ensure you sent the payment to the correct number and try again.</div>
+                <button class="btn btn-primary" onclick="showScreen('screen-premium-numbers')">Try Again / Change Plan</button>
+                <a href="#" class="back-link" onclick="showScreen('screen-menu')">&larr; Back to Menu</a>
+            </div>
+        </div>
+
+        <!-- SCREEN 10: UNLOCKED PREMIUM NUMBERS (SUBSCRIBED VIEW) -->
+        <div id="screen-premium-unlocked" class="screen">
+            <div class="kerala-logo-container" style="margin-bottom: 10px;">
+                <div class="logo-title" style="font-size: 1.3rem;">VIP Premium Portal</div>
+            </div>
+            <div class="status-badge">&#10004; Payment Approved & Verified</div>
+            <div class="expiry-info" id="expiry-info-box">Subscription Expiry: Calculating...</div>
+            <div class="subtitle" style="margin-top: 10px;">Exclusive High-Probability VIP Numbers</div>
+            
+            <div class="numbers-grid" id="premium-numbers-grid"></div>
+
+            <div class="alert-box">
+                Payment approved successfully! VIP access unlocked for phone number: <strong>8921899949</strong>.
+            </div>
+
+            <a href="#" class="back-link" onclick="loadWithNetworkCheck(() => showScreen('screen-menu'))">&larr; Back to Menu</a>
+        </div>
+    </div>
+
+    <script>
+        let lastActionCallback = null;
+        let clickCount = 0;
+        let pendingDays = 7;
+
+        function checkSubscriptionStatus() {
+            const expiryTime = localStorage.getItem('vmds_expiry_time');
+            if (expiryTime && new Date().getTime() < parseInt(expiryTime)) {
+                return true;
+            } else {
+                localStorage.removeItem('vmds_subscribed');
+                localStorage.removeItem('vmds_expiry_time');
+                return false;
+            }
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+            if(screenId === 'screen-approval-wait') {
+                document.getElementById('admin-panel').style.display = 'none';
+                clickCount = 0;
+            }
+            if(screenId === 'screen-premium-unlocked') {
+                updateExpiryDisplay();
+            }
+        }
+
+        function updateExpiryDisplay() {
+            const expiryTimeStr = localStorage.getItem('vmds_expiry_time');
+            const expiryBox = document.getElementById('expiry-info-box');
+            if (expiryTimeStr) {
+                const expiryDate = new Date(parseInt(expiryTimeStr));
+                expiryBox.innerHTML = `Subscription Active!<br><strong>Expires on:</strong> ${expiryDate.toLocaleString()}`;
+            } else {
+                expiryBox.innerHTML = `Subscription Status: Active`;
+            }
+        }
+
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'vmds_approval_status') {
+                if (event.newValue === 'approved' && checkSubscriptionStatus()) {
+                    showScreen('screen-premium-unlocked');
+                } else if (event.newValue === 'declined') {
+                    showScreen('screen-payment-failed');
+                }
+            }
+        });
+
+        function revealAdminPanel() {
+            clickCount++;
+            if (clickCount >= 3) {
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+        }
+
+        function loadWithNetworkCheck(callback) {
+            lastActionCallback = callback;
+            showScreen('screen-loading');
+            const randomDelay = Math.floor(Math.random() * 2000) + 1000;
+            document.getElementById('loading-text').innerText = "Connecting to Kerala server...";
+
+            setTimeout(() => {
+                if (!navigator.onLine) {
+                    showScreen('screen-network-error');
+                } else {
+                    callback();
+                }
+            }, randomDelay);
+        }
+
+        function retryLastAction() {
+            if (lastActionCallback) {
+                loadWithNetworkCheck(lastActionCallback);
+            } else {
+                showScreen('screen-login');
+            }
+        }
+
+        function handlePremiumAccess() {
+            if (checkSubscriptionStatus()) {
+                showScreen('screen-premium-unlocked');
+            } else {
+                showScreen('screen-premium-numbers');
+            }
+        }
+
+        function triggerPayment(amount, days) {
+            pendingDays = days;
+            showScreen('screen-approval-wait');
+        }
+
+        function adminApprove() {
+            const expiryTime = new Date().getTime() + (pendingDays * 24 * 60 * 60 * 1000);
+            localStorage.setItem('vmds_subscribed', 'true');
+            localStorage.setItem('vmds_expiry_time', expiryTime.toString());
+            localStorage.setItem('vmds_approval_status', 'approved');
+            showScreen('screen-premium-unlocked');
+        }
+
+        function adminDeclare() {
+            localStorage.setItem('vmds_approval_status', 'declined');
+            showScreen('screen-payment-failed');
+        }
+
+        function generateNumbersGrid(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const num = Math.floor(100000 + Math.random() * 900000);
+                const chip = document.createElement('div');
+                chip.className = 'number-chip';
+                chip.innerText = num;
+                container.appendChild(chip);
+            }
+        }
+
+        generateNumbersGrid('lucky-numbers-grid', 50);
+        generateNumbersGrid('premium-numbers-grid', 50);
+
+        function searchNumber() {
+            const input = document.getElementById('search-input').value.trim().toUpperCase();
+            const msgBox = document.getElementById('search-result-msg');
+            if (!input) {
+                msgBox.innerHTML = '<div class="sorry-box">Please enter a ticket number to search.</div>';
+                return;
+            }
+
+            if (input.includes('264587') || input.includes('288708') || input.includes('177089')) {
+                msgBox.innerHTML = `<div class="alert-box">🎉 Congratulations! Ticket ${input} is a Top Winner!</div>`;
+            } else {
+                msgBox.innerHTML = `<div class="sorry-box">Ticket ${input} did not win any prize today. Better luck next time!</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
